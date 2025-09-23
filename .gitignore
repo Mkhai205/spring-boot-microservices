@@ -1,0 +1,60 @@
+### Maven / Gradle build ###
+target/
+build/
+out/
+*.jar
+*.war
+*.ear
+
+### Logs ###
+*.log
+*.tmp
+*.bak
+*.swp
+
+### IDE settings ###
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Eclipse
+.project
+.classpath
+.settings/
+bin/
+
+# VS Code
+.vscode/
+
+### OS files ###
+.DS_Store
+Thumbs.db
+
+### Spring Boot specific ###
+# Embedded DB files (H2, derby…)
+*.mv.db
+*.h2.db
+
+# Application configs that shouldn't be committed
+application-*.yml
+application-*.yaml
+application-*.properties
+!application-example.yml   # cho phép giữ file mẫu cấu hình
+
+### Docker ###
+/docker-data/
+/.docker/
+/docker/
+
+### Test coverage / reports ###
+/jacoco.exec
+/jacoco-report/
+/coverage/
+/test-output/
+/surefire-reports/
+
+### Misc ###
+*.class
+*.ctxt

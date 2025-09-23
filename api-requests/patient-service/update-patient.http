@@ -1,0 +1,12 @@
+### Put request to update patient information
+PUT http://localhost:8000/patients/223e4567-e89b-12d3-a456-426614174012
+Content-Type: application/json
+
+{
+  "name": "Kaka",
+  "email": "kaka@gmail.com",
+  "address": "123 main st",
+  "dateOfBirth": "1990-01-01"
+}
+
+###
