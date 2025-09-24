@@ -1,23 +1,28 @@
 package com.kakadev.patientservice.service;
 
+import billing.BillingResponse;
 import com.kakadev.patientservice.dto.request.PatientRequestDto;
 import com.kakadev.patientservice.dto.response.PatientResponseDto;
 import com.kakadev.patientservice.exception.EmailAlreadyExistsException;
 import com.kakadev.patientservice.exception.PatientNotFoundException;
+import com.kakadev.patientservice.grpc.BillingServiceGrpcClient;
 import com.kakadev.patientservice.mapper.PatientMapper;
 import com.kakadev.patientservice.model.Patient;
 import com.kakadev.patientservice.repository.PatientRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class PatientService {
     private final PatientRepository patientRepository;
+    private final BillingServiceGrpcClient billingServiceGrpcClient;
 
     public List<PatientResponseDto> getPatients() {
         List<Patient> patients = patientRepository.findAll();
@@ -32,8 +37,17 @@ public class PatientService {
                     "Patient with email " + patientRequestDto.getEmail() + " already exists."
             );
         }
-        Patient newPatient = PatientMapper.toModel(patientRequestDto);
-        Patient savedPatient = patientRepository.save(newPatient);
+        Patient savedPatient = patientRepository.save(
+                PatientMapper.toModel(patientRequestDto));
+
+        BillingResponse patientAccount = billingServiceGrpcClient.createPatientAccount(
+                savedPatient.getId().toString(),
+                savedPatient.getName(),
+                savedPatient.getEmail()
+        );
+
+        log.info("Patient account created: {}", patientAccount);
+
         return PatientMapper.toDto(savedPatient);
     }
 
