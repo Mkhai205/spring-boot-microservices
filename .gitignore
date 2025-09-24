@@ -46,7 +46,6 @@ application-*.properties
 ### Docker ###
 /docker-data/
 /.docker/
-/docker/
 
 ### Test coverage / reports ###
 /jacoco.exec

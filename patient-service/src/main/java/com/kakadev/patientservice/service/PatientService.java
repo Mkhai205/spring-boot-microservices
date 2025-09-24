@@ -6,6 +6,7 @@ import com.kakadev.patientservice.dto.response.PatientResponseDto;
 import com.kakadev.patientservice.exception.EmailAlreadyExistsException;
 import com.kakadev.patientservice.exception.PatientNotFoundException;
 import com.kakadev.patientservice.grpc.BillingServiceGrpcClient;
+import com.kakadev.patientservice.kafka.KafkaProducer;
 import com.kakadev.patientservice.mapper.PatientMapper;
 import com.kakadev.patientservice.model.Patient;
 import com.kakadev.patientservice.repository.PatientRepository;
@@ -23,6 +24,7 @@ import java.util.UUID;
 public class PatientService {
     private final PatientRepository patientRepository;
     private final BillingServiceGrpcClient billingServiceGrpcClient;
+    private final KafkaProducer kafkaProducer;
 
     public List<PatientResponseDto> getPatients() {
         List<Patient> patients = patientRepository.findAll();
@@ -45,6 +47,8 @@ public class PatientService {
                 savedPatient.getName(),
                 savedPatient.getEmail()
         );
+
+        kafkaProducer.sendEvent(savedPatient);
 
         log.info("Patient account created: {}", patientAccount);
 

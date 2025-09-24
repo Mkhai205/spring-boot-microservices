@@ -3,8 +3,8 @@ POST http://localhost:8000/patients
 Content-Type: application/json
 
 {
-  "name": "Kaka",
-  "email": "kaka@example.com",
+  "name": "Kaka with kafka test",
+  "email": "kaka_kafka@example.com",
   "address": "123 Main St, Anytown, USA",
   "dateOfBirth": "2005-05-15",
   "registeredDate": "2023-10-01"
