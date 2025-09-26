@@ -1,0 +1,10 @@
+### Login Request to retrieve authentication token
+POST http://localhost:8003/auth/login
+Content-Type: application/json
+
+{
+  "email": "testuser@test.com",
+  "password": "password123"
+}
+
+###
