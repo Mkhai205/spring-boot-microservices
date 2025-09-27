@@ -1,8 +1,8 @@
 package com.kakadev.authservice.service;
 
 import com.kakadev.authservice.dto.request.LoginRequestDto;
-import com.kakadev.authservice.model.User;
 import com.kakadev.authservice.util.JwtUtil;
+import io.jsonwebtoken.JwtException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -27,5 +27,14 @@ public class AuthService {
                 .filter(user -> passwordEncoder
                         .matches(loginRequestDto.getPassword(), user.getPassword()))
                 .map(user -> jwtUtil.generateToken(user.getEmail(), user.getRole()));
+    }
+
+    public boolean validateToken(String token) {
+        try {
+            jwtUtil.validateToken(token);
+            return true;
+        } catch (JwtException e) {
+            return false;
+        }
     }
 }
