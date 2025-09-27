@@ -1,3 +1,4 @@
 ### GET request to validate authentication token
-GET http://localhost:8003/auth/validate
+#GET http://localhost:8003/auth/validate
+GET http://localhost:8080/api/auth/validate
 Authorization: Bearer {{token}}

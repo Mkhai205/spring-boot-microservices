@@ -1,6 +1,10 @@
 server:
   port: 8080
 
+auth:
+  service:
+    url: http://auth-service:8003
+
 spring:
   application:
     name: api-gateway
@@ -9,6 +13,16 @@ spring:
       server:
         webflux:
           routes:
+            ## REST CLIENT --> http://localhost:8080/api/auth
+            ## API GATEWAY --> http://auth-service:8003/auth
+            ## AUTH SERVICE (SPRING BOOT APP) --> /auth  --> CONTROLLER --> Auth Endpoint
+            - id: auth-service-route
+              uri: http://auth-service:8003
+              predicates:
+                - Path=/api/auth/**
+              filters:
+                - StripPrefix=1
+
             ## REST CLIENT --> http://localhost:8080/api/patients
             ## API GATEWAY --> http://patient-service:8000/patients
             ## PATIENT SERVICE (SPRING BOOT APP) --> /patients  --> CONTROLLER --> Patients List
@@ -18,6 +32,7 @@ spring:
                 - Path=/api/patients/**
               filters:
                 - StripPrefix=1
+                - JwtValidation
 
             ## REST CLIENT --> http://localhost:8080/api-docs/patients
             ## API GATEWAY --> http://patient-service:8000/v3/api-docs
